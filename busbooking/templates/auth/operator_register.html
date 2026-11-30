@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Apply as an operator — Wayfarer{% endblock %}
+{% block content %}
+<section class="auth-page container">
+  <div class="auth-aside">
+    <span class="section-kicker">Travel together</span>
+    <h1>Bring your<br>company <em>on board.</em></h1>
+    <p>Apply to list your fleet and departures on Wayfarer. An administrator reviews each application before operator access is enabled.</p>
+    <div class="auth-aside-note"><span aria-hidden="true">✦</span> A better journey starts with trusted partners.</div>
+  </div>
+  <div class="auth-card">
+    <span class="section-kicker">Operator application</span>
+    <h2>Apply to join</h2>
+    <p class="muted">Share your company and account details. You can sign in after approval.</p>
+    <form method="post" class="stack-form" data-password-form>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="field"><span>Company name</span><input type="text" name="company_name" value="{{ form.company_name }}" autocomplete="organization" required maxlength="120"></label>
+      <label class="field"><span>Company registration number</span><input type="text" name="registration_number" value="{{ form.registration_number }}" required maxlength="80"></label>
+      <label class="field"><span>Business phone</span><input type="tel" name="phone" value="{{ form.phone }}" autocomplete="tel" required maxlength="30"></label>
+      <label class="field"><span>Account username</span><input type="text" name="username" value="{{ form.username }}" autocomplete="username" required maxlength="80"></label>
+      <label class="field"><span>Account email</span><input type="email" name="email" value="{{ form.email }}" autocomplete="email" required maxlength="120"></label>
+      <label class="field"><span>Password <small>At least 12 characters</small></span><input type="password" name="password" autocomplete="new-password" minlength="12" required></label>
+      <label class="field"><span>Confirm password</span><input type="password" name="confirm_password" autocomplete="new-password" minlength="12" required data-password-confirm></label>
+      <p class="form-hint" data-password-message aria-live="polite"></p>
+      <button class="button button-full" type="submit">Submit application <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+  </div>
+</section>
+<script src="{{ url_for('static', filename='js/auth.js') }}" defer></script>
+{% endblock %}

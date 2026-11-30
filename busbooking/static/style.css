@@ -1,0 +1,8 @@
+/*
+  LEGACY FILE: static/style.css
+
+  This file remains for compatibility with templates that reference it.
+  New implementation guidance is maintained in static/css/style.css.
+  When implementing the design, either merge this file into style.css or
+  remove the reference after base.html starts using static/css/style.css.
+*/

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ bus.name }} settings — Wayfarer{% endblock %}
+{% block content %}
+<section class="page-heading container">
+  <a class="back-link" href="{{ url_for('operator.dashboard') }}">← Operator workspace</a>
+  <span class="section-kicker">Fleet management</span>
+  <h1>Bus <em>preview</em></h1>
+  <p>{{ bus.registration_number }} · {{ bus.capacity }} seats</p>
+</section>
+<section class="section container bus-preview-layout">
+  <div class="bus-preview-column">
+    <article class="content-panel vehicle-preview-card">
+      <div class="operator-panel-heading"><div><span class="section-kicker">Vehicle photo</span><h2>{{ bus.name }}</h2></div></div>
+      {% if bus.vehicle_image_filename %}
+        <img class="vehicle-preview-image" id="vehicle-image-preview" src="{{ url_for('operator.bus_image', bus_id=bus.id) }}" alt="Vehicle photo for {{ bus.name }}">
+      {% else %}
+        <div class="vehicle-image-placeholder" id="vehicle-image-placeholder" aria-label="No vehicle image uploaded"><span aria-hidden="true">▰</span><small>Upload a bus photo to preview it here</small></div>
+        <img class="vehicle-preview-image hidden" id="vehicle-image-preview" alt="Selected bus image preview">
+      {% endif %}
+      <div class="seat-preview-heading"><span class="section-kicker">Seat layout preview</span><span>{{ bus.seats|length }} seats</span></div>
+      <div class="bus-front"><span>FRONT · DRIVER</span></div>
+      <div class="seat-map" role="img" aria-label="Seat layout preview for {{ bus.name }}">
+        {% for row in bus.seats|batch(4) %}
+          {% for seat in row[:2] %}<span class="seat-preview" title="Seat {{ seat.seat_number }}">{{ seat.seat_number }}</span>{% endfor %}
+          <span class="seat-aisle" aria-hidden="true"></span>
+          {% for seat in row[2:] %}<span class="seat-preview" title="Seat {{ seat.seat_number }}">{{ seat.seat_number }}</span>{% endfor %}
+        {% endfor %}
+      </div>
+      <p class="muted seat-preview-note">Preview uses a 2 + aisle + 2 arrangement. Seat numbers and count reflect the saved fleet inventory.</p>
+    </article>
+  </div>
+  <form method="post" enctype="multipart/form-data" class="content-panel stack-form operator-form bus-settings-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <span class="section-kicker">Vehicle settings</span>
+    <label class="field">Bus name<input name="name" maxlength="100" value="{{ form.name }}" required></label>
+    <label class="field">Registration number<input name="registration_number" maxlength="30" value="{{ form.registration_number }}" required></label>
+    <label class="field">Model<input name="model" maxlength="100" value="{{ form.model }}"></label>
+    <label class="field">Upload vehicle image <small>JPG, PNG, or WebP · maximum 5 MB</small><input type="file" name="vehicle_image" id="vehicle-image-input" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"></label>
+    {% if bus.vehicle_image_filename %}
+      <label class="image-remove-option"><input type="checkbox" name="remove_image" value="1"> Remove current image</label>
+    {% endif %}
+    <button class="button" type="submit">Save bus settings</button>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/operator.js') }}" defer></script>{% endblock %}

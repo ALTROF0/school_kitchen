@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Create an account — Wayfarer{% endblock %}
+{% block content %}
+<section class="auth-page container">
+  <div class="auth-aside">
+    <span class="section-kicker">Your journey, your way</span>
+    <h1>A little closer<br>to <em>somewhere.</em></h1>
+    <p>Create an account to reserve seats and keep all your travel details in one easy place.</p>
+    <div class="auth-aside-note"><span aria-hidden="true">✦</span> One account. A whole lot of road.</div>
+  </div>
+  <div class="auth-card">
+    <span class="section-kicker">Let’s get going</span>
+    <h2>Create account</h2>
+    <p class="muted">A few details and you're ready to explore.</p>
+    <form method="post" class="stack-form" data-password-form>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="field"><span>Full name</span><input type="text" name="full_name" autocomplete="name" required maxlength="120"></label>
+      <label class="field"><span>Username</span><input type="text" name="username" autocomplete="username" required maxlength="80"></label>
+      <label class="field"><span>Email address</span><input type="email" name="email" autocomplete="email" required maxlength="120"></label>
+      <label class="field"><span>Phone number</span><input type="tel" name="phone" autocomplete="tel" required maxlength="30"></label>
+      <label class="field"><span>Password <small>At least 8 characters</small></span><input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+      <label class="field"><span>Confirm password</span><input type="password" name="confirm_password" autocomplete="new-password" minlength="8" required data-password-confirm></label>
+      <p class="form-hint" data-password-message aria-live="polite"></p>
+      <button class="button button-full" type="submit">Create my account <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+    <p class="auth-switch">Operating a bus company? <a href="{{ url_for('auth.operator_register') }}">Apply as an operator</a></p>
+  </div>
+</section>
+<script src="{{ url_for('static', filename='js/auth.js') }}" defer></script>
+{% endblock %}

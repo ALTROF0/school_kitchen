@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}System settings — Wayfarer{% endblock %}
+{% block content %}
+<section class="page-heading container">
+  <a class="back-link" href="{{ url_for('admin.dashboard') }}">← Administration overview</a>
+  <span class="section-kicker">Platform configuration</span>
+  <h1>System <em>settings</em></h1>
+  <p>Provider secrets stay in the server environment and are never displayed or edited here.</p>
+</section>
+<section class="section container admin-settings-grid">
+  <article class="content-panel settings-card">
+    <span class="section-kicker">Payments</span>
+    <h2>M-Pesa Daraja</h2>
+    <p>Environment: <strong>{{ config.MPESA_ENVIRONMENT|title }}</strong></p>
+    <p>Credentials and callback: <strong>{{ "Configured" if mpesa_ready else "Incomplete" }}</strong></p>
+    <p>Local payment simulation: <strong>{{ "Enabled (debug only)" if config.MPESA_DEMO_MODE and config.DEBUG else "Disabled" }}</strong></p>
+    <p class="muted">Set Daraja credentials using environment variables. Never paste secrets into the database or source files.</p>
+  </article>
+  <article class="content-panel settings-card">
+    <span class="section-kicker">Notifications</span>
+    <h2>Booking email</h2>
+    <p>SMTP delivery: <strong>{{ "Configured" if email_ready else "Not configured" }}</strong></p>
+    <p class="muted">Configure the SMTP host, sender, and optional credentials in the application environment. Test delivery before production.</p>
+  </article>
+  <article class="content-panel settings-card">
+    <span class="section-kicker">Runtime</span>
+    <h2>Application safety</h2>
+    <p>Debug mode: <strong>{{ "On — development only" if config.DEBUG else "Off" }}</strong></p>
+    <p>Database: <strong>{{ "Configured" if config.SQLALCHEMY_DATABASE_URI else "Missing" }}</strong></p>
+    <p class="muted">Runtime and provider settings are intentionally read-only in this dashboard. Update environment settings and restart the service to apply changes.</p>
+  </article>
+</section>
+{% endblock %}

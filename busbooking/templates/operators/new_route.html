@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Add a route — Wayfarer{% endblock %}
+{% block content %}
+<section class="page-heading container">
+  <a class="back-link" href="{{ url_for('operator.dashboard') }}">← Operator workspace</a>
+  <span class="section-kicker">Route management</span>
+  <h1>Add a <em>route</em></h1>
+  <p>Routes are shared throughout the booking platform and can be used by any operator.</p>
+</section>
+<section class="form-section container">
+  <form method="post" class="content-panel stack-form operator-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="field">Origin<input name="origin" maxlength="100" value="{{ form.origin }}" required></label>
+    <label class="field">Destination<input name="destination" maxlength="100" value="{{ form.destination }}" required></label>
+    <label class="field">Distance in kilometres <small>Optional</small><input type="number" name="distance_km" min="0.01" step="0.01" value="{{ form.distance_km }}"></label>
+    <label class="field">Estimated duration in minutes <small>Optional</small><input type="number" name="estimated_duration_minutes" min="1" step="1" value="{{ form.estimated_duration_minutes }}"></label>
+    <button class="button" type="submit">Save route</button>
+  </form>
+</section>
+{% endblock %}

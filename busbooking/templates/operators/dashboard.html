@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Operator workspace — Wayfarer{% endblock %}
+{% block content %}
+<section class="page-heading container">
+  <span class="section-kicker">Operator workspace</span>
+  <h1>Welcome, <em>{{ operator.company_name }}</em></h1>
+  <p>Manage your fleet, publish departures, and review passenger manifests.</p>
+</section>
+<section class="section container operator-workspace">
+  <div class="operator-actions">
+    <a class="button" href="{{ url_for('operator.new_trip') }}">Schedule a trip <span aria-hidden="true">→</span></a>
+    <a class="button button-soft" href="{{ url_for('operator.new_bus') }}">Add a bus</a>
+    <a class="button button-soft" href="{{ url_for('operator.new_route') }}">Add a route</a>
+  </div>
+
+  <section class="content-panel operator-panel">
+    <div class="operator-panel-heading">
+      <div><span class="section-kicker">Your fleet</span><h2>Buses</h2></div>
+      <span class="operator-count">{{ buses|length }}</span>
+    </div>
+    {% if buses %}
+      <div class="operator-list">
+        {% for bus in buses %}
+          <div class="operator-list-row">
+            <div class="operator-bus-cell">
+              {% if bus.vehicle_image_filename %}<img class="operator-bus-thumbnail" src="{{ url_for('operator.bus_image', bus_id=bus.id) }}" alt="">{% else %}<span class="operator-bus-thumbnail operator-bus-placeholder" aria-hidden="true">▰</span>{% endif %}
+              <span><strong>{{ bus.name }}</strong><small>{{ bus.registration_number }}{% if bus.model %} · {{ bus.model }}{% endif %}</small></span>
+            </div>
+            <span>{{ bus.seats|length }} seats</span>
+            <span class="status-pill status-{{ bus.status|lower|replace('_', '-') }}">{{ bus.status|title }}</span>
+            <a class="button button-small button-outline" href="{{ url_for('operator.edit_bus', bus_id=bus.id) }}">Preview & settings</a>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">No buses yet. Add a bus to start scheduling trips.</p>
+    {% endif %}
+  </section>
+
+  <section class="content-panel operator-panel">
+    <div class="operator-panel-heading">
+      <div><span class="section-kicker">Published departures</span><h2>Trips</h2></div>
+      <span class="operator-count">{{ trips|length }}</span>
+    </div>
+    {% if trips %}
+      <div class="operator-list">
+        {% for trip in trips %}
+          <div class="operator-list-row operator-trip-row">
+            <div class="operator-trip-route"><strong>{{ trip.route.origin }} <span aria-hidden="true">→</span> {{ trip.route.destination }}</strong><span>{{ trip.departure_time.strftime("%a, %d %b %Y · %H:%M UTC") }} · {{ trip.bus.name }}</span></div>
+            <strong>KES {{ trip.price }}</strong>
+            <span class="status-pill status-{{ trip.status|lower|replace('_', '-') }}">{{ trip.status|replace('_', ' ')|title }}</span>
+            <a class="button button-small button-outline" href="{{ url_for('operator.trip_bookings', trip_id=trip.id) }}">Manifest</a>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">No trips scheduled. Add a route and bus, then publish a departure.</p>
+    {% endif %}
+  </section>
+
+  <section class="content-panel operator-panel">
+    <div class="operator-panel-heading">
+      <div><span class="section-kicker">Latest reservations</span><h2>Bookings</h2></div>
+      <span class="operator-count">{{ bookings|length }}</span>
+    </div>
+    {% if bookings %}
+      <div class="operator-list">
+        {% for booking in bookings %}
+          <div class="operator-list-row operator-booking-row">
+            <div><strong>{{ booking.passenger.full_name }}</strong><span>{{ booking.booking_reference }} · {{ booking.trip.route.origin }} → {{ booking.trip.route.destination }}</span></div>
+            <span>Seat {{ booking.seat.seat_number }}</span>
+            <span class="status-pill status-{{ booking.status|lower|replace('_', '-') }}">{{ booking.status|replace('_', ' ')|title }}</span>
+            <span>{{ booking.payment.status|replace('_', ' ')|title if booking.payment else "No payment" }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">No bookings for your trips yet.</p>
+    {% endif %}
+  </section>
+</section>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Find a trip — Wayfarer{% endblock %}
+{% block content %}
+<section class="page-heading container">
+  <span class="section-kicker">Find your way</span>
+  <h1>All aboard, somewhere.</h1>
+  <p>Compare upcoming departures and find the route that works for you.</p>
+</section>
+<section class="search-wrap search-wrap-page container">
+  <form class="search-form" action="{{ url_for('main.search') }}" method="get">
+    <label class="field field-location"><span>Leaving from</span><input type="text" name="origin" value="{{ origin }}" placeholder="e.g. Nairobi" list="trip-locations" autocomplete="off"></label>
+    <button class="swap-locations" type="button" aria-label="Swap departure and destination">↔</button>
+    <label class="field field-location"><span>Going to</span><input type="text" name="destination" value="{{ destination }}" placeholder="e.g. Mombasa" list="trip-locations" autocomplete="off"></label>
+    <datalist id="trip-locations">{% for location in locations %}<option value="{{ location }}">{% endfor %}</datalist>
+    <button class="button search-submit" type="submit">Search <span aria-hidden="true">↗</span></button>
+  </form>
+</section>
+<section class="section container">
+  <div class="section-heading">
+    <div><span class="section-kicker">The good stuff</span><h2>{{ trips|length }} {{ "trip" if trips|length == 1 else "trips" }} found</h2></div>
+  </div>
+  {% if trips %}
+    <div class="trip-list">
+      {% for trip in trips %}
+        <article class="trip-row">
+          <div class="trip-row-time"><span>{{ trip.departure_time.strftime("%H:%M UTC") }}</span><small>{{ trip.departure_time.strftime("%a, %d %b %Y") }}</small></div>
+          <div class="trip-row-route">
+            <strong>{{ trip.route.origin }} <span aria-hidden="true">→</span> {{ trip.route.destination }}</strong>
+            <span>{{ trip.bus.name }} · {{ trip.bus.operator.company_name }} · {{ availability_counts.get(trip.id, 0) }} of {{ trip.bus.seats|selectattr("is_active")|list|length }} seats available</span>
+          </div>
+          <div class="trip-row-price"><strong>KES {{ trip.price }}</strong><small>per seat</small></div>
+          {% if availability_counts.get(trip.id, 0) > 0 %}
+            <a class="button button-soft" href="{{ url_for('main.trip_detail', trip_id=trip.id) }}">View trip <span aria-hidden="true">→</span></a>
+          {% else %}
+            <span class="button button-outline trip-sold-out" aria-label="No seats available">Sold out</span>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">⌕</span>
+      <h3>No matching trips found</h3>
+      <p>Try changing your search or clearing one of the locations.</p>
+      <a class="text-link" href="{{ url_for('main.search') }}">Show all upcoming trips <span aria-hidden="true">→</span></a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

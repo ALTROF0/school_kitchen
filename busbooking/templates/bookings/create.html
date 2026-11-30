@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Choose a seat — Wayfarer{% endblock %}
+{% block content %}
+<section class="page-heading container">
+  <a class="back-link" href="{{ url_for('main.trip_detail', trip_id=trip.id) }}">← Back to trip</a>
+  <span class="section-kicker">Nearly there</span>
+  <h1>Choose your seat.</h1>
+  <p>{{ trip.route.origin }} to {{ trip.route.destination }} · {{ trip.departure_time.strftime("%a, %d %b · %H:%M") }}</p>
+</section>
+<section class="booking-layout container">
+  <div class="content-panel seat-panel">
+    <div class="panel-heading"><div><span class="section-kicker">The coach</span><h2>Pick a place to settle in</h2></div><span class="seat-legend"><i></i> Available</span></div>
+    <form method="post" class="seat-form" data-booking-form>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% if available_seats %}
+        <div class="seat-grid">
+          {% for availability in available_seats %}
+            <label class="seat-option">
+              <input type="radio" name="seat_availability_id" value="{{ availability.id }}" required>
+              <span class="seat-chip"><strong>{{ availability.seat.seat_number }}</strong><small>{{ availability.seat.seat_type|title }}</small></span>
+            </label>
+          {% endfor %}
+        </div>
+        <p class="notice notice-info">After reserving, you’ll enter your Safaricom number to receive an M-Pesa payment prompt.</p>
+        <button class="button button-full" type="submit">Reserve seat · KES {{ trip.price }} <span aria-hidden="true">→</span></button>
+      {% else %}
+        <div class="empty-state compact-empty"><span class="empty-icon" aria-hidden="true">⌁</span><h3>No seats left on this trip</h3><p>Search another departure to find an available seat.</p><a class="button button-soft" href="{{ url_for('main.search') }}">Browse trips</a></div>
+      {% endif %}
+    </form>
+  </div>
+  <aside class="content-panel booking-summary">
+    <span class="section-kicker">Trip summary</span>
+    <div class="summary-route"><strong>{{ trip.route.origin }}</strong><span>↓</span><strong>{{ trip.route.destination }}</strong></div>
+    <div class="summary-line"><span>Departure</span><strong>{{ trip.departure_time.strftime("%d %b %Y, %H:%M") }}</strong></div>
+    <div class="summary-line"><span>Coach</span><strong>{{ trip.bus.name }}</strong></div>
+    <div class="summary-line summary-total"><span>Total</span><strong>KES {{ trip.price }}</strong></div>
+    <p class="notice notice-info">Payment is collected through an M-Pesa STK Push after you reserve.</p>
+  </aside>
+</section>
+<script src="{{ url_for('static', filename='js/booking.js') }}" defer></script>
+{% endblock %}

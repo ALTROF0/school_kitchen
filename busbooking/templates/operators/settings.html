@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Company settings — Wayfarer{% endblock %}
+{% block content %}
+<section class="page-heading container">
+  <a class="back-link" href="{{ url_for('operator.dashboard') }}">← Operator workspace</a>
+  <span class="section-kicker">Company profile</span>
+  <h1>Operator <em>settings</em></h1>
+  <p>Keep company registration and passenger contact details current.</p>
+</section>
+<section class="form-section container">
+  <form method="post" class="content-panel stack-form operator-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="field">Company name<input name="company_name" maxlength="120" value="{{ form.company_name }}" required></label>
+    <label class="field">Company registration number<input name="registration_number" maxlength="80" value="{{ form.registration_number }}" required></label>
+    <label class="field">Company phone<input type="tel" name="phone" maxlength="30" value="{{ form.phone }}" autocomplete="tel"></label>
+    <label class="field">Account and notification email<input type="email" name="email" maxlength="120" value="{{ form.email }}" autocomplete="email" required></label>
+    <button class="button" type="submit">Save company settings</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Schedule a trip — Wayfarer{% endblock %}
+{% block content %}
+<section class="page-heading container">
+  <a class="back-link" href="{{ url_for('operator.dashboard') }}">← Operator workspace</a>
+  <span class="section-kicker">Schedule management</span>
+  <h1>Schedule a <em>trip</em></h1>
+  <p>Times are entered in UTC. Every active bus seat will open for booking.</p>
+</section>
+<section class="form-section container">
+  <form method="post" class="content-panel stack-form operator-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if buses %}
+      <label class="field">Bus<select name="bus_id" required><option value="">Choose a bus</option>{% for bus in buses %}<option value="{{ bus.id }}" {% if form.bus_id == bus.id|string %}selected{% endif %}>{{ bus.name }} · {{ bus.registration_number }} · {{ bus.seats|length }} seats</option>{% endfor %}</select></label>
+    {% else %}
+      <p class="notice notice-warning">Add an active bus with seats before scheduling a trip.</p>
+    {% endif %}
+    {% if routes %}
+      <label class="field">Route<select name="route_id" required><option value="">Choose a route</option>{% for route in routes %}<option value="{{ route.id }}" {% if form.route_id == route.id|string %}selected{% endif %}>{{ route.origin }} → {{ route.destination }}</option>{% endfor %}</select></label>
+    {% else %}
+      <p class="notice notice-warning">Add a route before scheduling a trip.</p>
+    {% endif %}
+    <label class="field">Departure date and time (UTC)<input type="datetime-local" name="departure_time" value="{{ form.departure_time }}" required></label>
+    <label class="field">Arrival date and time (UTC)<input type="datetime-local" name="arrival_time" value="{{ form.arrival_time }}" required></label>
+    <label class="field">Fare per seat (KES)<input type="number" name="price" min="0.01" step="0.01" value="{{ form.price }}" required></label>
+    <button class="button" type="submit" {% if not buses or not routes %}disabled{% endif %}>Publish trip</button>
+  </form>
+</section>
+{% endblock %}

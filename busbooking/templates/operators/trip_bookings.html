@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Passenger manifest — Wayfarer{% endblock %}
+{% block content %}
+<section class="page-heading container">
+  <a class="back-link" href="{{ url_for('operator.dashboard') }}">← Operator workspace</a>
+  <span class="section-kicker">Passenger manifest</span>
+  <h1>{{ trip.route.origin }} <em>to</em> {{ trip.route.destination }}</h1>
+  <p>{{ trip.departure_time.strftime("%A, %d %B %Y · %H:%M UTC") }} · {{ trip.bus.name }}</p>
+</section>
+<section class="section container">
+  <div class="content-panel operator-panel">
+    <div class="operator-panel-heading"><div><span class="section-kicker">Reservations</span><h2>{{ bookings|length }} passenger{% if bookings|length != 1 %}s{% endif %}</h2></div></div>
+    {% if bookings %}
+      <div class="operator-list">
+        {% for booking in bookings %}
+          <div class="operator-list-row operator-booking-row">
+            <div><strong>{{ booking.passenger.full_name }}</strong><span>{{ booking.booking_reference }} · {{ booking.passenger.phone }}</span></div>
+            <span>Seat {{ booking.seat.seat_number }}</span>
+            <span class="status-pill status-{{ booking.status|lower|replace('_', '-') }}">{{ booking.status|replace('_', ' ')|title }}</span>
+            <span>{{ booking.payment.status|replace('_', ' ')|title if booking.payment else "No payment" }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">No reservations for this trip yet.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

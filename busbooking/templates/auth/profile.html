@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Your profile — Wayfarer{% endblock %}
+{% block content %}
+<section class="page-heading container">
+  <span class="section-kicker">Account settings</span>
+  <h1>Your profile</h1>
+  <p>Keep your details up to date for your next booking.</p>
+</section>
+<section class="content-panel container narrow-panel">
+  <div class="profile-identity">
+    <div class="avatar" aria-hidden="true">{{ current_user.username[:1]|upper }}</div>
+    <div><h2>{{ current_user.username }}</h2><p>{{ current_user.email }}</p></div>
+  </div>
+  {% if passenger %}
+    <form method="post" class="stack-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="field"><span>Full name</span><input type="text" name="full_name" value="{{ passenger.full_name }}" autocomplete="name" required maxlength="120"></label>
+      <label class="field"><span>Phone number</span><input type="tel" name="phone" value="{{ passenger.phone }}" autocomplete="tel" required maxlength="30"></label>
+      <button class="button" type="submit">Save changes <span aria-hidden="true">→</span></button>
+    </form>
+  {% else %}
+    <div class="notice notice-info">There is no passenger profile linked to this account.</div>
+  {% endif %}
+</section>
+{% endblock %}

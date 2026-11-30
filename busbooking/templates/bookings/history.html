@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}My bookings — Wayfarer{% endblock %}
+{% block content %}
+<section class="page-heading container">
+  <span class="section-kicker">Your travel log</span>
+  <h1>My bookings</h1>
+  <p>Every trip you’ve reserved, all in one place.</p>
+</section>
+<section class="section container">
+  {% if bookings %}
+    <div class="booking-list">
+      {% for booking in bookings %}
+        <a class="booking-row" href="{{ url_for('booking.detail', booking_id=booking.id) }}">
+          <div class="booking-row-date"><span>{{ booking.trip.departure_time.strftime("%d") }}</span><small>{{ booking.trip.departure_time.strftime("%b %Y") }}</small></div>
+          <div class="booking-row-route"><strong>{{ booking.trip.route.origin }} <span aria-hidden="true">→</span> {{ booking.trip.route.destination }}</strong><span>{{ booking.trip.departure_time.strftime("%a, %H:%M") }} · Seat {{ booking.seat.seat_number }}</span></div>
+          <span class="status-pill status-{{ booking.status|lower|replace('_', '-') }}">{{ booking.status|replace('_', ' ')|title }}</span>
+          <strong class="booking-row-price">KES {{ booking.total_amount }}</strong><span class="row-arrow" aria-hidden="true">↗</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">⌁</span>
+      <h3>Your next journey starts here</h3>
+      <p>You haven’t booked any trips yet. Find a route and choose your seat.</p>
+      <a class="button" href="{{ url_for('main.search') }}">Explore trips <span aria-hidden="true">→</span></a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

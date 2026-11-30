@@ -1,0 +1,10 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/venv/bin/python",
+    "python-envs.defaultEnvManager": "ms-python.python:venv",
+    "python-envs.workspaceSearchPaths": [
+        ".venv",
+        "*/.venv",
+        "global"
+    ],
+    "python.analysis.autoImportCompletions": true
+}

@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Platform administration — Wayfarer{% endblock %}
+{% block content %}
+<section class="page-heading container admin-heading">
+  <div><span class="section-kicker">Platform control center</span><h1>Administration <em>overview</em></h1><p>Monitor operations, manage partners, and review recent activity.</p></div>
+  <a class="button button-outline" href="{{ url_for('admin.settings') }}">System settings</a>
+</section>
+<section class="section container admin-dashboard">
+  <div class="admin-metric-grid">
+    <article class="admin-metric"><span>Total accounts</span><strong>{{ metrics.users }}</strong><small>Passengers, operators, and admins</small></article>
+    <article class="admin-metric"><span>Operators</span><strong>{{ metrics.active_operators }} <small>/ {{ metrics.operators }}</small></strong><small>Active operator companies</small></article>
+    <article class="admin-metric"><span>Applications</span><strong>{{ metrics.pending_operators }}</strong><small>Awaiting operator approval</small></article>
+    <article class="admin-metric"><span>Fleet vehicles</span><strong>{{ metrics.buses }}</strong><small>Registered buses</small></article>
+    <article class="admin-metric"><span>Scheduled trips</span><strong>{{ metrics.trips }}</strong><small>All statuses</small></article>
+    <article class="admin-metric"><span>Bookings</span><strong>{{ metrics.bookings }}</strong><small>All-time reservations</small></article>
+    <article class="admin-metric"><span>Paid volume</span><strong>KES {{ "%.2f"|format(metrics.paid_volume) }}</strong><small>Payments marked paid</small></article>
+  </div>
+
+  <section class="content-panel admin-panel" id="operator-applications">
+    <div class="operator-panel-heading">
+      <div><span class="section-kicker">Partner onboarding</span><h2>Operator applications</h2></div>
+      <span class="operator-count">{{ pending_operators|length }}</span>
+    </div>
+    {% if pending_operators %}
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Company</th><th>Registration</th><th>Business phone</th><th>Account</th><th>Submitted</th><th>Action</th></tr></thead>
+          <tbody>
+            {% for operator in pending_operators %}
+              <tr>
+                <td><strong>{{ operator.company_name }}</strong></td>
+                <td>{{ operator.registration_number }}</td>
+                <td>{{ operator.phone or "—" }}</td>
+                <td>{{ operator.user.username }}<small>{{ operator.user.email }}</small></td>
+                <td>{{ operator.user.created_at.strftime("%d %b %Y") }}</td>
+                <td>
+                  <form method="post" action="{{ url_for('admin.approve_operator', operator_id=operator.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="button button-small button-soft" type="submit">Approve</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}<p class="muted">No operator applications are awaiting review.</p>{% endif %}
+  </section>
+
+  <section class="content-panel admin-panel" id="operators">
+    <div class="operator-panel-heading">
+      <div><span class="section-kicker">Partner network</span><h2>Operator companies</h2></div>
+      <span class="operator-count">{{ operators|length }}</span>
+    </div>
+    {% if operators %}
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Company</th><th>Registration</th><th>Contact</th><th>Fleet</th><th>Account</th><th>Action</th></tr></thead>
+          <tbody>
+            {% for operator in operators %}
+              <tr>
+                <td><strong>{{ operator.company_name }}</strong><small>{{ operator.user.username }} · {{ operator.user.email }}</small></td>
+                <td>{{ operator.registration_number }}</td>
+                <td>{{ operator.phone or "—" }}</td>
+                <td>{{ operator.buses|length }} buses</td>
+                <td><span class="status-pill {{ 'status-confirmed' if operator.user.is_active else 'status-cancelled' }}">{{ "Active" if operator.user.is_active else "Suspended" }}</span></td>
+                <td>
+                  {% if operator.user.id != current_user.id %}
+                    <form method="post" action="{{ url_for('admin.toggle_account', user_id=operator.user.id) }}">
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                      <button class="button button-small {{ 'button-danger' if operator.user.is_active else 'button-soft' }}" type="submit">{{ "Suspend" if operator.user.is_active else "Activate" }}</button>
+                    </form>
+                  {% else %}<span class="muted">Current account</span>{% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}<p class="muted">No approved operator companies yet.</p>{% endif %}
+  </section>
+
+  <section class="content-panel admin-panel" id="accounts">
+    <div class="operator-panel-heading">
+      <div><span class="section-kicker">Access control</span><h2>Recent accounts</h2></div>
+      <span class="operator-count">{{ accounts|length }}</span>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Account</th><th>Role</th><th>Created</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+          {% for account in accounts %}
+            <tr>
+              <td><strong>{{ account.username }}</strong><small>{{ account.email }}</small></td>
+              <td>{{ account.role|title }}</td>
+              <td>{{ account.created_at.strftime("%d %b %Y") }}</td>
+              <td><span class="status-pill {{ 'status-pending' if account.role == 'operator' and account.operator and account.operator.approval_status == 'pending' else ('status-confirmed' if account.is_active else 'status-cancelled') }}">{{ "Pending review" if account.role == "operator" and account.operator and account.operator.approval_status == "pending" else ("Active" if account.is_active else "Suspended") }}</span></td>
+              <td>
+                {% if account.role != "admin" and account.id != current_user.id %}
+                  {% if account.role == "operator" and account.operator and account.operator.approval_status == "pending" %}
+                    <a class="text-link" href="#operator-applications">Review application</a>
+                  {% else %}
+                    <form method="post" action="{{ url_for('admin.toggle_account', user_id=account.id) }}">
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                      <button class="button button-small {{ 'button-danger' if account.is_active else 'button-soft' }}" type="submit">{{ "Suspend" if account.is_active else "Activate" }}</button>
+                    </form>
+                  {% endif %}
+                {% else %}<span class="muted">Protected</span>{% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="content-panel admin-panel">
+    <div class="operator-panel-heading">
+      <div><span class="section-kicker">Live activity</span><h2>Recent bookings</h2></div>
+      <span class="operator-count">{{ recent_bookings|length }}</span>
+    </div>
+    {% if recent_bookings %}
+      <div class="operator-list">
+        {% for booking in recent_bookings %}
+          <div class="operator-list-row operator-booking-row">
+            <div><strong>{{ booking.trip.route.origin }} → {{ booking.trip.route.destination }}</strong><span>{{ booking.booking_reference }} · {{ booking.passenger.full_name }}</span></div>
+            <span>{{ booking.created_at.strftime("%d %b %Y") }}</span>
+            <span class="status-pill status-{{ booking.status|lower|replace('_', '-') }}">{{ booking.status|replace('_', ' ')|title }}</span>
+            <span>{{ booking.payment.status|replace('_', ' ')|title if booking.payment else "No payment" }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}<p class="muted">No bookings yet.</p>{% endif %}
+  </section>
+</section>
+{% endblock %}

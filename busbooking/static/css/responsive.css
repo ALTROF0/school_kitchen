@@ -1,0 +1,95 @@
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr 1fr; gap: 25px; }
+  .hero-art { min-height: 290px; }
+  .bus-illustration { left: 17%; transform: scale(.84) rotate(-5deg); transform-origin: left center; }
+  .trip-detail-layout, .booking-layout { grid-template-columns: minmax(0, 1fr) 285px; gap: 14px; }
+  .auth-page { grid-template-columns: 1fr 400px; gap: 35px; }
+  .bus-preview-layout { grid-template-columns: minmax(0, 1fr) 330px; }
+}
+
+@media (max-width: 700px) {
+  .container { width: min(100% - 34px, 560px); }
+  .nav { min-height: 68px; }
+  .nav-toggle { display: flex; width: 40px; height: 40px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 1px solid var(--line); border-radius: 6px; background: white; cursor: pointer; }
+  .nav-toggle > span:not(.sr-only) { width: 16px; height: 2px; border-radius: 2px; background: var(--ink); }
+  .nav-links { position: absolute; top: 67px; right: 0; left: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 17px 17px; border-bottom: 1px solid var(--line); background: var(--paper); box-shadow: 0 12px 18px rgb(34 54 43 / 8%); }
+  .nav-links.is-open { display: flex; }
+  .nav-links > a:not(.button) { padding: 12px 3px; border-bottom: 1px solid #e8ebe5; }
+  .nav-links .button { margin-top: 10px; }
+  .nav-logout { padding-top: 10px; }
+  .nav-logout .button { width: 100%; }
+  .hero { padding: 48px 0 64px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+  .hero h1 { font-size: clamp(44px, 12vw, 60px); }
+  .hero-art { min-height: 250px; margin-inline: 5px; border-radius: 44% 56% 10px 10px / 35% 35% 10px 10px; }
+  .bus-illustration { top: 112px; left: 17%; transform: scale(.8) rotate(-5deg); }
+  .sun { top: 28px; width: 65px; height: 65px; }
+  .hill { bottom: 45px; height: 120px; }
+  .hill-back { bottom: 63px; }
+  .road { bottom: -74px; }
+  .search-wrap { margin-top: -26px; padding: 19px; }
+  .search-form, .search-wrap-page .search-form { grid-template-columns: 1fr; gap: 11px; }
+  .search-divider { display: none; }
+  .swap-locations { justify-self: center; margin: -2px 0; transform: rotate(90deg); }
+  .search-submit { width: 100%; }
+  .section { padding-top: 58px; padding-bottom: 58px; }
+  .section-heading h2 { font-size: 24px; }
+  .trip-grid { grid-template-columns: 1fr; }
+  .trip-card { padding: 18px; }
+  .promise-band { padding: 34px 0; }
+  .promise-grid { grid-template-columns: 1fr; gap: 23px; }
+  .page-heading { padding-top: 38px; }
+  .page-heading h1 { font-size: 38px; }
+  .trip-row { grid-template-columns: 1fr auto; gap: 11px; padding: 16px; }
+  .trip-row-route { grid-column: 1; grid-row: 2; }
+  .trip-row-price { grid-column: 2; grid-row: 1; }
+  .trip-row .button { grid-column: 2; grid-row: 2; }
+  .trip-detail-layout, .booking-layout { grid-template-columns: 1fr; padding-bottom: 54px; }
+  .booking-summary { position: static; }
+  .detail-route { grid-template-columns: 1fr; gap: 16px; }
+  .detail-track { width: 1px; height: 24px; margin-left: 5px; border-top: 0; border-left: 1px dashed #bdc9bc; text-align: left; }
+  .detail-track span { top: 6px; left: 8px; padding: 0 4px; white-space: nowrap; }
+  .auth-page { min-height: auto; grid-template-columns: 1fr; gap: 28px; padding-top: 38px; padding-bottom: 50px; }
+  .auth-aside h1 { font-size: 45px; }
+  .auth-aside-note { margin-top: 18px; }
+  .auth-card { padding: 25px 21px; }
+  .booking-row { grid-template-columns: 48px 1fr auto; gap: 10px; padding: 14px 12px; }
+  .booking-row .status-pill { grid-column: 2; grid-row: 2; justify-self: start; }
+  .booking-row-price { grid-column: 3; grid-row: 1; }
+  .booking-row .row-arrow { grid-column: 3; grid-row: 2; justify-self: end; }
+  .operator-actions { align-items: stretch; flex-direction: column; }
+  .operator-list-row, .operator-trip-row, .operator-booking-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; }
+  .operator-list-row > div { grid-column: 1 / -1; }
+  .operator-list-row > .status-pill { justify-self: start; }
+  .operator-form { width: 100%; }
+  .admin-heading { align-items: flex-start; flex-direction: column; }
+  .admin-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-settings-grid, .bus-preview-layout { grid-template-columns: 1fr; }
+  .operator-bus-thumbnail { width: 58px; height: 42px; flex-basis: 58px; }
+  .seat-map { grid-template-columns: repeat(2, 42px) 20px repeat(2, 42px); gap: 6px; padding: 10px; }
+  .seat-preview { min-height: 34px; }
+  .ticket-head { flex-direction: column; gap: 10px; }
+  .ticket-route { grid-template-columns: 1fr auto 1fr; gap: 7px; }
+  .ticket-route strong { font-size: 20px; }
+  .ticket-dash { max-width: 52px; overflow: hidden; }
+  .content-panel { padding: 21px; }
+  .ticket-foot { margin: 0 -21px -21px; padding-inline: 21px; }
+  .footer-inner { flex-wrap: wrap; }
+  .footer-inner p { order: 3; width: 100%; }
+}
+
+@media (max-width: 380px) {
+  .container { width: calc(100% - 26px); }
+  .trip-card-meta { flex-direction: column; }
+  .booking-row { grid-template-columns: 43px 1fr auto; }
+  .booking-row-route strong { font-size: 11px; }
+  .content-panel { padding: 17px; }
+  .admin-metric-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+  .admin-metric { min-height: 112px; padding: 13px; }
+  .admin-metric > strong { font-size: 23px; }
+  .ticket-foot { margin: 0 -17px -17px; padding-inline: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

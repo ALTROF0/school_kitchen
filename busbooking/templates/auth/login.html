@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Log in — Wayfarer{% endblock %}
+{% block content %}
+<section class="auth-page container">
+  <div class="auth-aside">
+    <span class="section-kicker">Welcome back</span>
+    <h1>Your next trip<br>is waiting.</h1>
+    <p>Sign in to find your bookings, manage your profile, and get back on the road.</p>
+    <div class="auth-aside-note"><span aria-hidden="true">✦</span> Every good story has a starting point.</div>
+  </div>
+  <div class="auth-card">
+    <span class="section-kicker">Your account</span>
+    <h2>Log in</h2>
+    <p class="muted">Enter your username or email to continue.</p>
+    <form method="post" class="stack-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="field"><span>Username or email</span><input type="text" name="username_or_email" autocomplete="username" required autofocus></label>
+      <label class="field"><span>Password</span><input type="password" name="password" autocomplete="current-password" required></label>
+      <button class="button button-full" type="submit">Log in <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="auth-switch">New to Wayfarer? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
+    <p class="auth-switch">Represent a bus company? <a href="{{ url_for('auth.operator_register') }}">Apply as an operator</a></p>
+  </div>
+</section>
+{% endblock %}

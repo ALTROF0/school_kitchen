@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Add a bus — Wayfarer{% endblock %}
+{% block content %}
+<section class="page-heading container">
+  <a class="back-link" href="{{ url_for('operator.dashboard') }}">← Operator workspace</a>
+  <span class="section-kicker">Fleet management</span>
+  <h1>Add a <em>bus</em></h1>
+  <p>Seats are generated automatically from the capacity you enter.</p>
+</section>
+<section class="form-section container">
+  <form method="post" class="content-panel stack-form operator-form" id="new-bus-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="field">Bus name<input name="name" maxlength="100" value="{{ form.name }}" placeholder="e.g. Coastliner 01" required></label>
+    <label class="field">Registration number<input name="registration_number" maxlength="30" value="{{ form.registration_number }}" placeholder="e.g. KCA 123A" required></label>
+    <label class="field">Model <small>Optional</small><input name="model" maxlength="100" value="{{ form.model }}" placeholder="e.g. Volvo B8R"></label>
+    <label class="field">Seat capacity<input type="number" name="capacity" id="seat-capacity" min="1" max="100" value="{{ form.capacity }}" required></label>
+    <div class="seat-preview-heading"><span class="section-kicker">Live seat-layout preview</span><span id="seat-preview-count">0 seats</span></div>
+    <div class="bus-front"><span>FRONT · DRIVER</span></div>
+    <div class="seat-map" id="new-bus-seat-map" role="img" aria-label="Seat layout preview"></div>
+    <p class="muted seat-preview-note">A standard 2 + aisle + 2 layout will be generated when the bus is saved.</p>
+    <button class="button" type="submit">Save bus</button>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/operator.js') }}" defer></script>{% endblock %}

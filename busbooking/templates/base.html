@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f3">
+    <meta name="description" content="Find and book comfortable bus trips with Wayfarer.">
+    <title>{% block title %}Wayfarer — bus travel made simple{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+    {% block head %}{% endblock %}
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="{{ url_for('main.home') }}" aria-label="Wayfarer home">
+          <span class="brand-mark" aria-hidden="true">W</span>
+          <span>wayfarer<span class="brand-period">.</span></span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span class="sr-only">Toggle navigation</span>
+          <span></span><span></span><span></span>
+        </button>
+        <div class="nav-links" id="primary-nav">
+          <a href="{{ url_for('main.home') }}">Explore</a>
+          <a href="{{ url_for('main.search') }}">Find a trip</a>
+          {% if current_user.is_authenticated %}
+            {% if current_user.role == "admin" %}
+              <a href="{{ url_for('admin.dashboard') }}">Admin dashboard</a>
+              <a href="{{ url_for('admin.settings') }}">Settings</a>
+            {% elif current_user.passenger %}
+              <a href="{{ url_for('booking.history') }}">My bookings</a>
+              <a href="{{ url_for('auth.profile') }}">Profile</a>
+            {% elif current_user.operator %}
+              <a href="{{ url_for('operator.dashboard') }}">Operator workspace</a>
+              <a href="{{ url_for('operator.settings') }}">Company settings</a>
+            {% endif %}
+            <form class="nav-logout" action="{{ url_for('auth.logout') }}" method="post">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="button button-small button-outline" type="submit">Log out</button>
+            </form>
+          {% else %}
+            <a href="{{ url_for('auth.login') }}">Log in</a>
+            <a class="button button-small" href="{{ url_for('auth.register') }}">Create account</a>
+          {% endif %}
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <section class="flash-stack container" aria-label="Notifications" aria-live="polite">
+            {% for category, message in messages %}
+              <div class="flash flash-{{ category }}" role="status">
+                <span>{{ message }}</span>
+                <button class="flash-close" type="button" aria-label="Dismiss message">×</button>
+              </div>
+            {% endfor %}
+          </section>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="brand brand-footer" href="{{ url_for('main.home') }}">
+          <span class="brand-mark" aria-hidden="true">W</span>
+          <span>wayfarer<span class="brand-period">.</span></span>
+        </a>
+        <p>Thoughtful journeys start here.</p>
+        <span>© {{ current_year }} Wayfarer Bus Booking</span>
+      </div>
+    </footer>
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/trips.js') }}" defer></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>
